@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Khuong &mdash; Mobile Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#0C0C0C;font-family:'Kanit',sans-serif;color:#D7E2EA}
+a{color:inherit;text-decoration:none}
+main{overflow-x:clip}
+.grad,.hero-heading{background:linear-gradient(180deg,#646973 0%,#BBCCD7 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.fade{opacity:0;transform:translate(var(--x,0),var(--y,30px));transition:opacity .7s cubic-bezier(.25,.1,.25,1) var(--d,0s),transform .7s cubic-bezier(.25,.1,.25,1) var(--d,0s)}
+.fade.in{opacity:1;transform:none}
+.btn-contact{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:12px 32px;color:#fff;font-weight:500;text-transform:uppercase;letter-spacing:.1em;font-size:.75rem;
+background:linear-gradient(123deg,#18011F 7%,#B600A8 37%,#7621B0 72%,#BE4C00 100%);box-shadow:0 4px 4px rgba(181,1,167,.25),inset 4px 4px 12px #7721B1;outline:2px solid #fff;outline-offset:-3px;transition:transform .2s}
+.btn-contact:hover{transform:scale(1.04)}
+/* hero */
+.hero{height:100vh;display:flex;flex-direction:column;position:relative;overflow-x:clip}
+nav{display:flex;justify-content:space-between;padding:24px 24px 0}
+nav a{font-weight:500;text-transform:uppercase;letter-spacing:.05em;font-size:.875rem;transition:opacity .2s}nav a:hover{opacity:.7}
+.hwrap{overflow:hidden}
+h1.hero-heading{font-weight:900;text-transform:uppercase;letter-spacing:-.025em;line-height:1;white-space:nowrap;width:100%;text-align:center;font-size:14vw;margin-top:24px}
+.hbottom{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;padding:0 24px 28px;position:relative;z-index:20}
+.tag{font-weight:300;text-transform:uppercase;letter-spacing:.025em;line-height:1.375;font-size:clamp(.75rem,1.4vw,1.5rem);max-width:160px}
+.portrait{position:absolute;left:50%;transform:translateX(-50%);top:50%;z-index:10;width:280px}
+.portrait .fade{--y:30px}
+.magnet{will-change:transform}
+.ava{width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;padding:6px;background:linear-gradient(123deg,#18011F 7%,#B600A8 37%,#7621B0 72%,#BE4C00 100%);box-shadow:0 0 120px rgba(182,0,168,.35)}
+.ava img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+/* marquee */
+.marquee{padding:96px 0 40px;display:flex;flex-direction:column;gap:12px}
+.mrow{display:flex;gap:12px;width:max-content;will-change:transform}
+.mrow img{width:220px;height:440px;border-radius:16px;object-fit:cover;object-position:top;flex:none;background:#1a0a10}
+/* about */
+.about{min-height:100vh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 20px;gap:64px;text-align:center}
+.deco{position:absolute;width:120px;aspect-ratio:1}
+.deco.tl{top:4%;left:1%}.deco.tr{top:4%;right:1%}.deco.bl{bottom:8%;left:3%;width:100px}.deco.br{bottom:8%;right:3%;width:130px}
+.deco svg{width:100%;height:100%;animation:bob 7s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px) rotate(8deg)}}
+.h2{font-weight:900;text-transform:uppercase;line-height:1;letter-spacing:-.025em;font-size:clamp(3rem,12vw,160px);text-align:center}
+.ablock{display:flex;flex-direction:column;align-items:center;gap:40px}
+.atext{font-weight:500;line-height:1.625;max-width:560px;font-size:clamp(1rem,2vw,1.35rem)}
+.ch{opacity:.2;transition:opacity .15s linear}
+/* services */
+.services{background:#fff;color:#0C0C0C;border-radius:40px 40px 0 0;padding:80px 20px 120px}
+.services .h2{color:#0C0C0C;margin-bottom:64px}
+.slist{max-width:64rem;margin:0 auto}
+.svc{display:flex;gap:clamp(1rem,4vw,3rem);align-items:center;padding:32px 0;border-top:1px solid rgba(12,12,12,.15)}
+.svc:last-child{border-bottom:1px solid rgba(12,12,12,.15)}
+.num{font-weight:900;font-size:clamp(3rem,10vw,140px);line-height:1;color:#0C0C0C;flex:none}
+.sname{font-weight:500;text-transform:uppercase;font-size:clamp(1rem,2.2vw,2.1rem)}
+.sdesc{font-weight:300;line-height:1.625;max-width:42rem;font-size:clamp(.85rem,1.6vw,1.25rem);opacity:.6;margin-top:6px}
+/* projects */
+.projects{background:#0C0C0C;border-radius:40px 40px 0 0;margin-top:-40px;position:relative;z-index:10;padding:80px 20px 120px;--st:96px}
+.projects .h2{margin-bottom:64px}
+.card-wrap{height:85vh;max-width:1200px;margin:0 auto}
+.card{position:sticky;border-radius:40px;border:2px solid #D7E2EA;background:#0C0C0C;padding:16px;transform-origin:top center;will-change:transform}
+.ctop{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:8px 12px 20px}
+.ctop .num{color:transparent}
+.cmeta{flex:1;min-width:160px}.ccat{font-weight:300;text-transform:uppercase;letter-spacing:.2em;opacity:.7;font-size:clamp(.7rem,1.1vw,1rem)}
+.cname{font-weight:600;text-transform:uppercase;font-size:clamp(1.4rem,3.4vw,3.2rem);line-height:1.05}
+.live{border-radius:999px;border:2px solid #D7E2EA;text-transform:uppercase;letter-spacing:.1em;font-weight:500;padding:12px 32px;font-size:.875rem;transition:background .2s}
+.live:hover{background:rgba(215,226,234,.1)}
+.cgrid{display:flex;gap:12px}.c1{width:40%;display:flex;flex-direction:column;gap:12px}.c2{width:60%}
+.im{border-radius:40px;overflow:hidden;background:radial-gradient(circle at 30% 20%,#4a0f22,#14060a 70%)}
+.i1{height:clamp(130px,16vw,230px)}.i2{height:clamp(160px,22vw,340px)}.i3{height:100%}
+.im img{width:100%;height:100%;display:block}
+.phone .im img{object-fit:contain;padding:12px}
+.art .im{background:#0F1012}.art .im img{object-fit:cover}
+footer{text-align:center;padding:60px 20px 80px;display:flex;flex-direction:column;gap:24px;align-items:center}
+footer .links{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;text-transform:uppercase;letter-spacing:.1em;font-size:.9rem}
+footer .links a:hover{opacity:.7}
+@media(min-width:640px){h1.hero-heading{font-size:15vw;margin-top:16px}.tag{max-width:220px}.portrait{width:360px;top:auto;bottom:0;transform:translateX(-50%)}
+.btn-contact{padding:14px 40px;font-size:.875rem}.marquee{padding-top:128px}.deco{width:160px}.deco.tl{left:2%}.deco.tr{right:2%}.deco.bl{width:140px;left:6%}.deco.br{width:170px;right:6%}
+.services{border-radius:50px 50px 0 0;padding:96px 32px}.projects{border-radius:50px 50px 0 0;margin-top:-48px}.card,.im{border-radius:50px}.card{padding:24px}.live{padding:14px 40px;font-size:1rem}.hbottom{padding-bottom:32px}}
+@media(min-width:768px){nav{padding:32px 40px 0}nav a{font-size:1.125rem}h1.hero-heading{font-size:16vw;margin-top:-20px}.tag{max-width:260px}.portrait{width:440px}
+.btn-contact{padding:16px 48px;font-size:1rem}.hbottom{padding:0 40px 40px}.marquee{padding-top:160px}.deco{width:210px}.deco.tl{left:4%}.deco.tr{right:4%}.deco.bl{width:180px;left:10%}.deco.br{width:220px;right:10%}
+.services{border-radius:60px 60px 0 0;padding:128px 40px}.services .h2{margin-bottom:112px}.svc{padding:48px 0}.projects{border-radius:60px 60px 0 0;margin-top:-56px;--st:128px}.card,.im{border-radius:60px}.card{padding:32px}}
+@media(min-width:1024px){nav a{font-size:1.4rem}h1.hero-heading{font-size:17.5vw}.portrait{width:520px}}
+@media(prefers-reduced-motion:reduce){.fade{transition:none;opacity:1;transform:none}.deco svg{animation:none}.ch{opacity:1}}
+</style></head>
+<body><main>
+<section class="hero" id="top">
+ <nav class="fade" style="--y:-20px"><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+ <div class="hwrap"><h1 class="hero-heading fade" style="--y:40px;--d:.15s">Hi, i&apos;m khuong</h1></div>
+ <div class="portrait"><div class="fade" style="--d:.6s"><div class="magnet" id="magnet"><div class="ava"><img src="assets/avatar.jpg" alt="Nguyen Dat Khuong"></div></div></div></div>
+ <div class="hbottom">
+  <p class="tag fade" style="--y:20px;--d:.35s">a full-stack mobile developer crafting polished apps and scalable apis</p>
+  <div class="fade" style="--y:20px;--d:.5s"><a class="btn-contact" href="mailto:zzkhngzz@gmail.com">Contact Me</a></div>
+ </div>
+</section>
+<section class="marquee" id="marquee">
+ <div class="mrow" id="row1"><img src="assets/aura/01-welcome.png" alt="" loading="lazy"><img src="assets/aura/02-onboarding.png" alt="" loading="lazy"><img src="assets/aura/03-paywall.png" alt="" loading="lazy"><img src="assets/aura/04-home.png" alt="" loading="lazy"><img src="assets/aura/05-empty.png" alt="" loading="lazy"><img src="assets/aura/06-notes.png" alt="" loading="lazy"><img src="assets/aura/07-notebooks.png" alt="" loading="lazy"><img src="assets/aura/08-editor.png" alt="" loading="lazy"><img src="assets/aura/09-ai-menu.png" alt="" loading="lazy"><img src="assets/aura/01-welcome.png" alt="" loading="lazy"><img src="assets/aura/02-onboarding.png" alt="" loading="lazy"><img src="assets/aura/03-paywall.png" alt="" loading="lazy"><img src="assets/aura/04-home.png" alt="" loading="lazy"><img src="assets/aura/05-empty.png" alt="" loading="lazy"><img src="assets/aura/06-notes.png" alt="" loading="lazy"><img src="assets/aura/07-notebooks.png" alt="" loading="lazy"><img src="assets/aura/08-editor.png" alt="" loading="lazy"><img src="assets/aura/09-ai-menu.png" alt="" loading="lazy"><img src="assets/aura/01-welcome.png" alt="" loading="lazy"><img src="assets/aura/02-onboarding.png" alt="" loading="lazy"><img src="assets/aura/03-paywall.png" alt="" loading="lazy"><img src="assets/aura/04-home.png" alt="" loading="lazy"><img src="assets/aura/05-empty.png" alt="" loading="lazy"><img src="assets/aura/06-notes.png" alt="" loading="lazy"><img src="assets/aura/07-notebooks.png" alt="" loading="lazy"><img src="assets/aura/08-editor.png" alt="" loading="lazy"><img src="assets/aura/09-ai-menu.png" alt="" loading="lazy"></div>
+ <div class="mrow" id="row2"><img src="assets/aura/10-ai-summary.png" alt="" loading="lazy"><img src="assets/aura/11-ai-intro.png" alt="" loading="lazy"><img src="assets/aura/12-ask-notes.png" alt="" loading="lazy"><img src="assets/aura/13-tasks.png" alt="" loading="lazy"><img src="assets/aura/14-recording.png" alt="" loading="lazy"><img src="assets/aura/15-meeting.png" alt="" loading="lazy"><img src="assets/aura/16-search.png" alt="" loading="lazy"><img src="assets/aura/17-profile.png" alt="" loading="lazy"><img src="assets/aura/10-ai-summary.png" alt="" loading="lazy"><img src="assets/aura/11-ai-intro.png" alt="" loading="lazy"><img src="assets/aura/12-ask-notes.png" alt="" loading="lazy"><img src="assets/aura/13-tasks.png" alt="" loading="lazy"><img src="assets/aura/14-recording.png" alt="" loading="lazy"><img src="assets/aura/15-meeting.png" alt="" loading="lazy"><img src="assets/aura/16-search.png" alt="" loading="lazy"><img src="assets/aura/17-profile.png" alt="" loading="lazy"><img src="assets/aura/10-ai-summary.png" alt="" loading="lazy"><img src="assets/aura/11-ai-intro.png" alt="" loading="lazy"><img src="assets/aura/12-ask-notes.png" alt="" loading="lazy"><img src="assets/aura/13-tasks.png" alt="" loading="lazy"><img src="assets/aura/14-recording.png" alt="" loading="lazy"><img src="assets/aura/15-meeting.png" alt="" loading="lazy"><img src="assets/aura/16-search.png" alt="" loading="lazy"><img src="assets/aura/17-profile.png" alt="" loading="lazy"></div>
+</section>
+<section class="about" id="about">
+ <div class="deco tl fade" style="--x:-80px;--y:0;--d:.1s"><svg viewBox="0 0 100 100"><defs><linearGradient id="pg" x1="0" x2="1" y1="0" y2=".6"><stop offset=".07" stop-color="#18011F"/><stop offset=".37" stop-color="#B600A8"/><stop offset=".72" stop-color="#7621B0"/><stop offset="1" stop-color="#BE4C00"/></linearGradient></defs><circle cx="50" cy="50" r="40" fill="url(#pg)"/><circle cx="66" cy="38" r="34" fill="#0C0C0C"/></svg></div>
+ <div class="deco bl fade" style="--x:-80px;--y:0;--d:.25s"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="none" stroke="#7621B0" stroke-width="8"/></svg></div>
+ <div class="deco tr fade" style="--x:80px;--y:0;--d:.15s"><svg viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" rx="22" fill="#16181B" stroke="url(#pg)" stroke-width="4"/><text x="50" y="62" text-anchor="middle" font-family="Kanit" font-weight="900" font-size="34" fill="#BBCCD7">&lt;/&gt;</text></svg></div>
+ <div class="deco br fade" style="--x:80px;--y:0;--d:.3s"><svg viewBox="0 0 100 100"><polygon points="50,8 94,88 6,88" fill="url(#pg)"/></svg></div>
+ <div class="ablock">
+  <h2 class="h2 hero-heading fade" style="--y:40px">About me</h2>
+  <p class="atext" id="atext"><span class="ch">I</span><span class="ch sp"> </span><span class="ch">b</span><span class="ch">u</span><span class="ch">i</span><span class="ch">l</span><span class="ch">d</span><span class="ch sp"> </span><span class="ch">m</span><span class="ch">o</span><span class="ch">b</span><span class="ch">i</span><span class="ch">l</span><span class="ch">e</span><span class="ch sp"> </span><span class="ch">a</span><span class="ch">p</span><span class="ch">p</span><span class="ch">s</span><span class="ch sp"> </span><span class="ch">e</span><span class="ch">n</span><span class="ch">d</span><span class="ch sp"> </span><span class="ch">t</span><span class="ch">o</span><span class="ch sp"> </span><span class="ch">e</span><span class="ch">n</span><span class="ch">d</span><span class="ch">,</span><span class="ch sp"> </span><span class="ch">f</span><span class="ch">r</span><span class="ch">o</span><span class="ch">m</span><span class="ch sp"> </span><span class="ch">p</span><span class="ch">i</span><span class="ch">x</span><span class="ch">e</span><span class="ch">l</span><span class="ch">-</span><span class="ch">p</span><span class="ch">e</span><span class="ch">r</span><span class="ch">f</span><span class="ch">e</span><span class="ch">c</span><span class="ch">t</span><span class="ch sp"> </span><span class="ch">F</span><span class="ch">l</span><span class="ch">u</span><span class="ch">t</span><span class="ch">t</span><span class="ch">e</span><span class="ch">r</span><span class="ch sp"> </span><span class="ch">i</span><span class="ch">n</span><span class="ch">t</span><span class="ch">e</span><span class="ch">r</span><span class="ch">f</span><span class="ch">a</span><span class="ch">c</span><span class="ch">e</span><span class="ch">s</span><span class="ch sp"> </span><span class="ch">t</span><span class="ch">o</span><span class="ch sp"> </span><span class="ch">t</span><span class="ch">h</span><span class="ch">e</span><span class="ch sp"> </span><span class="ch">S</span><span class="ch">p</span><span class="ch">r</span><span class="ch">i</span><span class="ch">n</span><span class="ch">g</span><span class="ch sp"> </span><span class="ch">B</span><span class="ch">o</span><span class="ch">o</span><span class="ch">t</span><span class="ch sp"> </span><span class="ch">s</span><span class="ch">e</span><span class="ch">r</span><span class="ch">v</span><span class="ch">i</span><span class="ch">c</span><span class="ch">e</span><span class="ch">s</span><span class="ch sp"> </span><span class="ch">b</span><span class="ch">e</span><span class="ch">h</span><span class="ch">i</span><span class="ch">n</span><span class="ch">d</span><span class="ch sp"> </span><span class="ch">t</span><span class="ch">h</span><span class="ch">e</span><span class="ch">m</span><span class="ch">.</span><span class="ch sp"> </span><span class="ch">I</span><span class="ch sp"> </span><span class="ch">c</span><span class="ch">a</span><span class="ch">r</span><span class="ch">e</span><span class="ch sp"> </span><span class="ch">a</span><span class="ch">b</span><span class="ch">o</span><span class="ch">u</span><span class="ch">t</span><span class="ch sp"> </span><span class="ch">c</span><span class="ch">l</span><span class="ch">e</span><span class="ch">a</span><span class="ch">n</span><span class="ch sp"> </span><span class="ch">a</span><span class="ch">r</span><span class="ch">c</span><span class="ch">h</span><span class="ch">i</span><span class="ch">t</span><span class="ch">e</span><span class="ch">c</span><span class="ch">t</span><span class="ch">u</span><span class="ch">r</span><span class="ch">e</span><span class="ch">,</span><span class="ch sp"> </span><span class="ch">s</span><span class="ch">m</span><span class="ch">o</span><span class="ch">o</span><span class="ch">t</span><span class="ch">h</span><span class="ch sp"> </span><span class="ch">m</span><span class="ch">o</span><span class="ch">t</span><span class="ch">i</span><span class="ch">o</span><span class="ch">n</span><span class="ch sp"> </span><span class="ch">a</span><span class="ch">n</span><span class="ch">d</span><span class="ch sp"> </span><span class="ch">A</span><span class="ch">P</span><span class="ch">I</span><span class="ch">s</span><span class="ch sp"> </span><span class="ch">t</span><span class="ch">h</span><span class="ch">a</span><span class="ch">t</span><span class="ch sp"> </span><span class="ch">a</span><span class="ch">r</span><span class="ch">e</span><span class="ch sp"> </span><span class="ch">a</span><span class="ch sp"> </span><span class="ch">j</span><span class="ch">o</span><span class="ch">y</span><span class="ch sp"> </span><span class="ch">t</span><span class="ch">o</span><span class="ch sp"> </span><span class="ch">u</span><span class="ch">s</span><span class="ch">e</span><span class="ch">.</span><span class="ch sp"> </span><span class="ch">L</span><span class="ch">e</span><span class="ch">t</span><span class="ch">&#x27;</span><span class="ch">s</span><span class="ch sp"> </span><span class="ch">b</span><span class="ch">u</span><span class="ch">i</span><span class="ch">l</span><span class="ch">d</span><span class="ch sp"> </span><span class="ch">s</span><span class="ch">o</span><span class="ch">m</span><span class="ch">e</span><span class="ch">t</span><span class="ch">h</span><span class="ch">i</span><span class="ch">n</span><span class="ch">g</span><span class="ch sp"> </span><span class="ch">i</span><span class="ch">n</span><span class="ch">c</span><span class="ch">r</span><span class="ch">e</span><span class="ch">d</span><span class="ch">i</span><span class="ch">b</span><span class="ch">l</span><span class="ch">e</span><span class="ch sp"> </span><span class="ch">t</span><span class="ch">o</span><span class="ch">g</span><span class="ch">e</span><span class="ch">t</span><span class="ch">h</span><span class="ch">e</span><span class="ch">r</span><span class="ch">!</span></p>
+ </div>
+ <a class="btn-contact" href="mailto:zzkhngzz@gmail.com">Contact Me</a>
+</section>
+<section class="services" id="services">
+ <h2 class="h2">Services</h2>
+ <div class="slist"><div class="svc fade" style="--d:0.0s"><div class="num">01</div><div><div class="sname">Mobile Apps</div><p class="sdesc">Cross-platform Flutter apps with GetX, clean state management, i18n and smooth animations, from mockup to store-ready build.</p></div></div><div class="svc fade" style="--d:0.1s"><div class="num">02</div><div><div class="sname">Backend &amp; APIs</div><p class="sdesc">Spring Boot REST APIs with JWT security, Flyway migrations, OpenAPI docs and PostgreSQL or MongoDB persistence.</p></div></div><div class="svc fade" style="--d:0.2s"><div class="num">03</div><div><div class="sname">Microservices</div><p class="sdesc">Service decomposition behind an API gateway with OpenFeign, Resilience4j circuit breakers, Redis rate limiting and Docker.</p></div></div><div class="svc fade" style="--d:0.30000000000000004s"><div class="num">04</div><div><div class="sname">UI Implementation</div><p class="sdesc">Turning Figma and HTML mockups into faithful, responsive screens with typography, color tokens and accessibility in mind.</p></div></div><div class="svc fade" style="--d:0.4s"><div class="num">05</div><div><div class="sname">AI Features</div><p class="sdesc">Summaries, rewrites, ask-your-notes and live transcription powered by LLM APIs, wired cleanly into product flows.</p></div></div></div>
+</section>
+<section class="projects" id="projects">
+ <h2 class="h2 hero-heading fade" style="--y:40px">Project</h2>
+ <div class="card-wrap"><div class="card" data-i="0" style="top:calc(var(--st) + 0px)">
+<div class="ctop"><div class="num grad">01</div><div class="cmeta"><div class="ccat">Personal · Mobile + Backend</div><div class="cname">Aura Notes</div></div>
+<a class="live" href="https://github.com/KhuongKayyyyy/aura_note_ui" target="_blank" rel="noopener">Live Project</a></div>
+<div class="cgrid phone"><div class="c1"><div class="im i1"><img src="assets/aura/04-home.png" alt="" loading="lazy"></div><div class="im i2"><img src="assets/aura/08-editor.png" alt="" loading="lazy"></div></div>
+<div class="c2"><div class="im i3"><img src="assets/aura/10-ai-summary.png" alt="" loading="lazy"></div></div></div></div></div><div class="card-wrap"><div class="card" data-i="1" style="top:calc(var(--st) + 28px)">
+<div class="ctop"><div class="num grad">02</div><div class="cmeta"><div class="ccat">Personal · E-commerce</div><div class="cname">Micro Eco</div></div>
+<a class="live" href="https://github.com/KhuongKayyyyy/micro-eco-ui" target="_blank" rel="noopener">Live Project</a></div>
+<div class="cgrid art"><div class="c1"><div class="im i1"><img src="assets/svg/micro-eco-stack.svg" alt="" loading="lazy"></div><div class="im i2"><img src="assets/svg/micro-eco-flow.svg" alt="" loading="lazy"></div></div>
+<div class="c2"><div class="im i3"><img src="assets/svg/micro-eco-architecture.svg" alt="" loading="lazy"></div></div></div></div></div>
+ <footer id="contact">
+  <a class="btn-contact" href="mailto:zzkhngzz@gmail.com">Contact Me</a>
+  <div class="links"><a href="https://github.com/KhuongKayyyyy" target="_blank">GitHub</a><a href="https://www.linkedin.com/in/nguy%E1%BB%85n-%C4%91%E1%BA%A1t-kh%C6%B0%C6%A1ng-32560a238/" target="_blank">LinkedIn</a><a href="https://www.facebook.com/profile.php?id=100006298659807" target="_blank">Facebook</a><a href="mailto:zzkhngzz@gmail.com">Email</a></div>
+  <p style="opacity:.5;font-weight:300">More projects coming soon &middot; Nguyen Dat Khuong &middot; TP HCM</p>
+ </footer>
+</section>
+</main>
+<script>
+// FadeIn (whileInView, once)
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'50px',threshold:0});
+document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+// Marquee
+const mq=document.getElementById('marquee'),r1=document.getElementById('row1'),r2=document.getElementById('row2');
+function marquee(){const top=mq.getBoundingClientRect().top+scrollY;const off=(scrollY-top+innerHeight)*0.3;
+r1.style.transform=`translateX(${off-200}px)`;r2.style.transform=`translateX(${-(off-200)}px)`;}
+// AnimatedText: offset ['start 0.8','end 0.2']
+const at=document.getElementById('atext'),chs=[...at.querySelectorAll('.ch')];
+function atext(){const r=at.getBoundingClientRect();const start=innerHeight*0.8,end=innerHeight*0.2;
+const p=Math.min(1,Math.max(0,(start-r.top)/((start-end)+r.height)));
+chs.forEach((c,i)=>{const s=i/chs.length,e=s+1/chs.length;c.style.opacity=(0.2+0.8*Math.min(1,Math.max(0,(p-s)/(e-s)))).toFixed(3)});}
+// Sticky stacking cards
+const cards=[...document.querySelectorAll('.card')],N=cards.length;
+function stack(){cards.forEach((c,i)=>{const target=1-(N-1-i)*0.03;const wrap=c.parentElement;const r=wrap.getBoundingClientRect();
+const total=wrap.offsetHeight;const prog=Math.min(1,Math.max(0,-r.top/total));c.style.transform=`scale(${1-(1-target)*prog})`;})}
+function onScroll(){marquee();atext();stack()}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+// Magnet
+const mg=document.getElementById('magnet'),PAD=150,STR=3;
+addEventListener('mousemove',e=>{const r=mg.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+if(Math.abs(cx-e.clientX)<r.width/2+PAD&&Math.abs(cy-e.clientY)<r.height/2+PAD){mg.style.transition='transform 0.3s ease-out';mg.style.transform=`translate3d(${(e.clientX-cx)/STR}px,${(e.clientY-cy)/STR}px,0)`}
+else{mg.style.transition='transform 0.6s ease-in-out';mg.style.transform='translate3d(0,0,0)'}});
+</script></body></html>

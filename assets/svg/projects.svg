@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="220" viewBox="0 0 1200 220"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#646973"/><stop offset="1" stop-color="#BBCCD7"/></linearGradient><style>text{font-family:'Kanit','Arial Black','Segoe UI Black','Helvetica Neue',Arial,sans-serif}</style></defs>
+<path d="M0 60 Q0 0 60 0 H1140 Q1200 0 1200 60 V220 H0Z" fill="#0C0C0C"/>
+<text x="600" y="175" text-anchor="middle" font-size="150" font-weight="900" fill="url(#g)" letter-spacing="-3">PROJECTS</text></svg>

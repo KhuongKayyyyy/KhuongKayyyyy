@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="980" viewBox="0 0 1200 980">
+<defs><style>text{font-family:'Kanit','Arial Black','Segoe UI Black','Helvetica Neue',Arial,sans-serif}.s{opacity:0;animation:si .8s cubic-bezier(.25,.1,.25,1) forwards}
+@keyframes si{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}</style></defs>
+<path d="M0 60 Q0 0 60 0 H1140 Q1200 0 1200 60 V980 H0Z" fill="#FFFFFF"/>
+<text x="600" y="150" text-anchor="middle" font-size="140" font-weight="900" fill="#0C0C0C" letter-spacing="-3">SERVICES</text>
+<g class="s" style="animation-delay:0.0s">
+<line x1="120" x2="1080" y1="200" y2="200" stroke="#0C0C0C" stroke-opacity=".15"/>
+<text x="120" y="308" font-size="112" font-weight="900" fill="#0C0C0C">01</text>
+<text x="330" y="250" font-size="32" font-weight="500" fill="#0C0C0C" letter-spacing="1">MOBILE APPS</text>
+<text x="330" y="292" font-size="21" font-weight="300" fill="#0C0C0C" fill-opacity=".6">Cross-platform Flutter apps with GetX, clean state management,</text>
+<text x="330" y="322" font-size="21" font-weight="300" fill="#0C0C0C" fill-opacity=".6">i18n and buttery animations - from mockup to store-ready build.</text></g><g class="s" style="animation-delay:0.12s">
+<line x1="120" x2="1080" y1="350" y2="350" stroke="#0C0C0C" stroke-opacity=".15"/>
+<text x="120" y="458" font-size="112" font-weight="900" fill="#0C0C0C">02</text>
+<text x="330" y="400" font-size="32" font-weight="500" fill="#0C0C0C" letter-spacing="1">BACKEND &amp; APIS</text>
+<text x="330" y="442" font-size="21" font-weight="300" fill="#0C0C0C" fill-opacity=".6">Spring Boot REST APIs with JWT security, Flyway migrations,</text>
+<text x="330" y="472" font-size="21" font-weight="300" fill="#0C0C0C" fill-opacity=".6">OpenAPI docs and PostgreSQL / MongoDB persistence.</text></g><g class="s" style="animation-delay:0.24s">
+<line x1="120" x2="1080" y1="500" y2="500" stroke="#0C0C0C" stroke-opacity=".15"/>
+<text x="120" y="608" font-size="112" font-weight="900" fill="#0C0C0C">03</text>
+<text x="330" y="550" font-size="32" font-weight="500" fill="#0C0C0C" letter-spacing="1">MICROSERVICES</text>
+<text x="330" y="592" font-size="21" font-weight="300" fill="#0C0C0C" fill-opacity=".6">Service decomposition behind an API gateway with OpenFeign,</text>
+<text x="330" y="622" font-size="21" font-weight="300" fill="#0C0C0C" fill-opacity=".6">Resilience4j circuit breakers, Redis rate limiting and Docker.</text></g><g class="s" style="animation-delay:0.36s">
+<line x1="120" x2="1080" y1="650" y2="650" stroke="#0C0C0C" stroke-opacity=".15"/>
+<text x="120" y="758" font-size="112" font-weight="900" fill="#0C0C0C">04</text>
+<text x="330" y="700" font-size="32" font-weight="500" fill="#0C0C0C" letter-spacing="1">UI IMPLEMENTATION</text>
+<text x="330" y="742" font-size="21" font-weight="300" fill="#0C0C0C" fill-opacity=".6">Turning Figma / HTML mockups into faithful, responsive screens</text>
+<text x="330" y="772" font-size="21" font-weight="300" fill="#0C0C0C" fill-opacity=".6">with typography, color tokens and accessibility in mind.</text></g><g class="s" style="animation-delay:0.48s">
+<line x1="120" x2="1080" y1="800" y2="800" stroke="#0C0C0C" stroke-opacity=".15"/>
+<text x="120" y="908" font-size="112" font-weight="900" fill="#0C0C0C">05</text>
+<text x="330" y="850" font-size="32" font-weight="500" fill="#0C0C0C" letter-spacing="1">AI FEATURES</text>
+<text x="330" y="892" font-size="21" font-weight="300" fill="#0C0C0C" fill-opacity=".6">Summaries, rewrites, ask-your-notes and live transcription</text>
+<text x="330" y="922" font-size="21" font-weight="300" fill="#0C0C0C" fill-opacity=".6">powered by LLM APIs, wired cleanly into product flows.</text></g>
+<line x1="120" x2="1080" y1="950" y2="950" stroke="#0C0C0C" stroke-opacity=".15"/></svg>
